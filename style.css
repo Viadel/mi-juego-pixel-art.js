@@ -1,0 +1,110 @@
+
+
+body{
+    background:black;
+}
+.container{
+    background-image: linear-gradient(#051327, #000);
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.space{
+    
+    --space-layer:
+    4vw 50vw  0 , white,
+    18vw 88vh 0 , white;
+    width: var(--size);
+    height: var(--size);
+    background: white;
+    border-radius: 50%;
+    box-shadow: var(--space-layer);
+    position: absolute;
+    top:0;
+    left: 0;
+    opacity: 100%;
+    animation: moveStar var(--duration) linear infinite;
+    
+}
+@keyframes moveStar{
+    0% {transform: translateY(0);}
+    100% {transform: translateY(100vh);}
+}
+ /*movimiento de la nave de izquierda a derecha | abajo*/ 
+.nave{
+    width: 80px;
+    height: 80px;
+    background-image: url("./imagenes/nave1.jpeg");
+    background-size: contain; /* Evita que la imagen se corte */
+    background-repeat: no-repeat; /* Evita que la nave se duplique */
+    position: absolute;
+    bottom: 50px;
+    left: calc(50vw - 40px);/*calculo mitad 50vw mitad ancho pantall.mitad de ancho de la nave 40px.la nanave mide (80px) */
+}
+/* crear los disparos (bala)*/
+
+.bala{
+    position: absolute;
+    width: 10px;
+    height: 50px;
+    background-color: red;
+    border-radius: 15px;
+    box-shadow: 0px 0px 40px 10px lightcoral;
+    z-index: 10;
+    pointer-events: none; /* Para que la bala no bloquee tus clics */
+    /* Animación para que suba */
+    animation: disparoSubir 0.8s linear forwards;
+}
+@keyframes disparoSubir {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-110vh); /* Sube hasta salir de la pantalla */
+    }
+}
+
+/* creando los enemigos stylos*/
+
+.enemigo{
+     width: 90px;
+    height: 90px;
+    background-image: url("./imagenes/sinfondo.png");
+    background-size: contain; /* Evita que la imagen se corte */
+    background-repeat: no-repeat; /* Evita que la nave se duplique */
+    position: absolute;
+
+}
+ #lives{
+    position: absolute;
+    top: 15px;
+    left: 10px;
+    font-size: 4em;
+    color: orange;
+ }
+ .explosion{
+    width: 300px;
+    height: 300px;
+    background-image: url("./imagenes/explosionnave.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    position: absolute;
+    z-index: 20;
+    pointer-events: none;
+    animation: explotar 0.9s ease-out forwards;
+    
+}
+@keyframes explotar{
+    0% { transform: scale(0.5); opacity: 1; }
+    100% { transform: scale(2); opacity: 0; }
+}
+ #times{
+    position: absolute;
+    top: 10px;
+    right: 100px;
+    color: orangered;
+    font-size: 4em ;
+ }
+ 
